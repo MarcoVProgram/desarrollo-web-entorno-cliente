@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <ul class="menu">
+    @switch (role) {
+      @case ('admin') {
+        <li><a href="">Crear nuevo</a></li>
+        <li><a href="">Ver listado</a></li>
+        <li><a href="">Crear Usuario</a></li>
+        <li><a href="">Borrar Usuarios</a></li>
+      }
+      @case ('editor') {
+        <li><a href="">Crear nuevo</a></li>
+        <li><a href="">Ver listado</a></li>
+      }
+      @case ('suscriptor') {
+        <li><a href="">Ver listado</a></li>
+      }
+      @default {
+        <p>No tienes permisos para ver este contenido</p>
+      }
+    }
+  </ul>
+  <div>
+    <p>Eres un {{ role }}</p>
+    <hr />
+  </div>
+</nav>

@@ -1,0 +1,20 @@
+ul {
+    list-style: none;
+    margin: none;
+    padding: 0;
+}
+
+.estudiante {
+    padding: 10px;
+    border: 1px solid red;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.par {
+    background-color: aliceblue;
+}
+
+.impar {
+    background-color: lightgray;
+}

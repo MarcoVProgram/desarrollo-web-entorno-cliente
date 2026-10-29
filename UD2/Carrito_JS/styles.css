@@ -1,0 +1,53 @@
+/* Eliminar los botones de incremento y decremento por defecto de Bootstrap */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.cart-table {
+    min-height: 1500px;
+}
+
+.cart-table thead th {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #cfcfcf;
+    text-align: left;
+    
+}
+
+.quantity {
+    width: 100%;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.quantity .form-control {
+    min-width: 3.25rem;
+    height: 3.25rem;
+    flex: 0 0 auto;
+    border-radius: .5rem !important;
+    overflow: visible;
+}
+
+.quantity .btn {
+    border: 0;
+}
+
+.quantity .btn:hover {
+    transform: scale(1.3);
+    transition: transform 0.2s ease-in-out;
+}
+
+.cart-summary {
+    background-color: #fafafa;
+}
+
+.unit-price {
+    max-width: 100%;
+    min-width: 10rem;
+    overflow: hidden;
+    text-align: left;
+}

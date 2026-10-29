@@ -1,0 +1,13 @@
+<section class="container">
+  <h1>Ejemplo de Input</h1>
+  <hr>
+  
+  <table class="table p-5 border-black">
+    @for (item of deportes; track $index) {
+      <td [class]="estiloBordes">
+        <app-componente-deporte [deporte]="item" [color]="getRandomColor()" [sport]="deporte"
+        (inicio)="comenzar($event)" (fin)="finalizar($event)"></app-componente-deporte>
+      </td>
+    }
+  </table>
+</section>

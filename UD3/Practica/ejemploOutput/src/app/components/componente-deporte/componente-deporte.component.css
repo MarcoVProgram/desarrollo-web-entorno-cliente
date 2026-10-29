@@ -1,0 +1,21 @@
+.azul {
+    background-color: aqua;
+}
+
+.rojo {
+    background-color: red;
+}
+
+.verde {
+    background-color: greenyellow;
+}
+
+.violeta {
+    background-color: violet;
+}
+
+.cosa {
+    align-content: center;
+    align-items: center;
+    align-self: center;
+}

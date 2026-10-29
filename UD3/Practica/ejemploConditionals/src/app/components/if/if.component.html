@@ -1,0 +1,16 @@
+<section class="container">
+    @if (edad < 18 && edad >= 0) {
+        <p class="underaged">No puedes pasar !!!</p>
+        <hr>
+        <hr>
+    } @else if (edad >= 18 && edad < 130) {
+        <p class="bien">Di amigo y entra</p>
+        <hr>
+        <hr>
+    } @else {
+        <p class="error">Valor de edad incorrecto</p>
+        <hr>
+        <hr>
+    }
+    <input type="number" name="edad" id="edad" (input)="cambiarEdad($event)">
+</section>

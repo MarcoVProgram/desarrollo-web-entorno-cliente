@@ -1,0 +1,18 @@
+<section class="container">
+    <ul class="list-group-item col">
+        @for (estudiante of estudiantes; track estudiante.id; let i = $index; let par = $even; let impar = $odd) {
+            <li class="list-group-item m-5 estudiante" [class.par]="par" [class.impar]="impar">
+                <span>{{i+1}}: </span>
+                <span><strong>Nombre: </strong>{{estudiante.name}}</span>
+                <span><strong> --Edad: </strong>{{estudiante.age}}</span>
+            </li>
+        } @empty {
+            <li class="list-group-item m-5 estudiante par">NO HAY DATOS QUE MOSTRAR</li>
+        }
+    </ul>
+    <hr>
+    <div class="ms-5 ">
+        <button class="btn btn-success" (click)="insertarEstudiante()">Insertar</button>
+        <button class="btn btn-danger ms-3" (click)="eliminarEstudiante()">Eliminar</button>
+    </div>
+</section>

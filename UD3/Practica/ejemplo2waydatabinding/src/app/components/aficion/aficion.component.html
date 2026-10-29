@@ -1,0 +1,18 @@
+<section class="container">
+    <div class="d-flex flex-column">
+        <div class="input-group m-1">
+            <label for="aficion" class = "m-2">Afición</label>
+            <input type="text" name="aficion" id="aficion" placeholder="Introduce una afición" [(ngModel)]="newAficion.aficion">
+        </div>
+        <br>
+        <div class="input-group m-1">
+            <label for="nombre" class="m-2">Nombre</label>
+            <input type="text" name="nombre" id="nombre" placeholder="Introduce el nombre" [(ngModel)]="newAficion.nombre">
+        </div>
+        <br>
+        <button class="btn btn-primary" (click)="guardarDatos()">Guardar</button>
+    </div>
+    <hr>
+    <div class="container" [innerHTML]="cargarDatos()">
+    </div>
+</section>
