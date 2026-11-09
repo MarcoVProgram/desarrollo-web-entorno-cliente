@@ -1,0 +1,15 @@
+<section class="container my-3">
+  <h2>Lista de Trabajadores</h2>
+  <button class="btn btn-danger" (click)="deleteAllWorkers()">Eliminar Todos los Trabajadores</button>
+  @for (worker of arrayWorkers; track $index) {
+    <div class="container my-3 card shadow">
+      <p class="mt-3"><strong>Nombre: </strong>{{worker.nombre}}</p>
+      <p class="mt-3"><strong>Email: </strong>{{worker.email}}</p>
+      <p class="mt-3"><strong>Correo: </strong>{{worker.edad}}</p>
+      <p class="mt-3"><strong>Puesto: </strong>{{worker.cargo}}</p>
+    </div>
+    <hr>
+  }
+  @empty {
+    <h3>No hay Trabajadores</h3>
+  }

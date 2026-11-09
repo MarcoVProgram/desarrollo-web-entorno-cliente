@@ -1,0 +1,59 @@
+<section class="container mt-3">
+  <h2>Formulario Template Decroly DAW</h2>
+  <hr />
+  <div>
+    <form
+      action=""
+      class="card shadow m-3 p-5 bg-info"
+      #miFormulario="ngForm"
+      (ngSubmit)="getDataForm(miFormulario)"
+    >
+      <div class="form-floating mt-3 mb-3">
+        <input
+          type="text"
+          name="nombre"
+          class="form-control is-valid"
+          id="nombre"
+          placeholder="Insert your name..."
+          ngModel
+        />
+        <label for="nombre">Nombre</label>
+      </div>
+
+      <div class="form-floating mt-3 mb-3">
+        <input
+          type="email"
+          name="email"
+          class="form-control is-valid"
+          id="email"
+          placeholder="name@example.com"
+          ngModel
+        />
+        <label for="email">Correo eletronico</label>
+      </div>
+      <div class="form-floating mt-3 mb-3">
+        <input
+          type="number"
+          name="edad"
+          class="form-control is-valid"
+          id="edad"
+          placeholder="Insert your age..."
+          ngModel
+        />
+        <label for="edad">Edad</label>
+      </div>
+
+      <div class="form-floating mt-3 mb-3">
+        <select name="cargo" id="cargo" class="form-select is-valid" ngModel>
+          <option value="" selected>Selecciona un cargo</option>
+          <option value="Desarrollador">Desarrollador</option>
+          <option value="Marketing">Marketing</option>
+          <option value="CEO">CEO</option>
+        </select>
+        <label for="cargo">Cargo</label>
+      </div>
+      <input type="submit" class="btn btn-secondary mt-4" value="Enviar" />
+    </form>
+  </div>
+</section>
+<hr>
