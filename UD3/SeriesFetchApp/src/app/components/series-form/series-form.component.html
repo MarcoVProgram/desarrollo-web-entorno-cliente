@@ -1,0 +1,92 @@
+<section class="container">
+  <h1>Insertar Nueva Serie</h1>
+  <hr />
+  <form [formGroup]="serieForm" class="card p-3 shadow" (ngSubmit)="getDataForm()">
+    <div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          placeholder="Pepe"
+          formControlName="title"
+        />
+        <label for="title">title</label>
+        @if (checkControl('title', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="creator"
+          placeholder="name@example.com"
+          formControlName="creator"
+        />
+        <label for="creator">creator</label>
+        @if (checkControl('creator', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="number"
+          class="form-control"
+          id="rating"
+          placeholder="20"
+          formControlName="rating"
+        />
+        <label for="rating">rating</label>
+        @if (checkControl('rating', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="dates"
+          placeholder="12345678A"
+          formControlName="dates"
+        />
+        <label for="dates">dates</label>
+        @if (checkControl('dates', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="channel"
+          placeholder="channel"
+          formControlName="channel"
+        />
+        <label for="channel">channel</label>
+        @if (checkControl('channel', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="url"
+          class="form-control"
+          id="image"
+          placeholder="Password"
+          formControlName="image"
+        />
+        <label for="image">image</label>
+        @if (checkControl('image', 'required')) {
+          <p class="error">Campo requerido</p>
+        }
+      </div>
+    </div>
+    <input
+      type="submit"
+      value="Guardar"
+      class="btn btn-success mt-5"
+      [disabled]="!serieForm.valid"
+    />
+  </form>
+</section>
