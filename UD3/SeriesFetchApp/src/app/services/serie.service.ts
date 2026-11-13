@@ -1,4 +1,4 @@
-import { Service } from '@angular/core';
+import { Injectable, Service } from '@angular/core';
 import { ISerie } from '../interfaces/iserie.interface';
 
 @Service()
@@ -12,7 +12,7 @@ export class SerieService {
         this.refreshAllSeries();
     }
 
-    private refreshAllSeries() {
+    refreshAllSeries() {
         const url = 'https://peticiones.online/api/series';
         fetch(url)
             .then(response => response.json())
@@ -30,7 +30,7 @@ export class SerieService {
         return this.listSeries;
     }
 
-    addSerie(serie: ISerie): void {
+    nuevaSerie(serie: ISerie): void {
         if (!this.listSeries.includes(serie) && serie != null) {
             serie.id = ++this.id;
             this.listSeries.push(serie);
@@ -38,7 +38,10 @@ export class SerieService {
         }
     }
 
-    deleteSerie(borrar: ISerie): void {
-        this.listSeries = this.listSeries.filter(serie => serie.title != borrar.title)
+    borrarSerie(borrar: ISerie): void {
+        const index = this.listSeries.findIndex(serie => serie.id === borrar.id);
+        if (index !== -1) {
+            this.listSeries.splice(index, 1);
+        }
     }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { ISerie } from '../../interfaces/iserie.interface';
 import { SerieService } from '../../services/serie.service';
 
@@ -11,9 +11,9 @@ import { SerieService } from '../../services/serie.service';
 })
 export class SeriesCardComponent {
   @Input() miSerie !: ISerie;
-  protected serieService: SerieService = Inject(SerieService);
+  protected serieService = inject(SerieService);
 
   deleteSerie(serie: ISerie) {
-    this.serieService.deleteSerie(serie);
+    this.serieService.borrarSerie(serie);
   }
 }

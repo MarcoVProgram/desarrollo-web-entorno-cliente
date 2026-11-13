@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SerieService } from '../../services/serie.service';
 import { ISerie } from '../../interfaces/iserie.interface';
@@ -12,7 +12,7 @@ import { ISerie } from '../../interfaces/iserie.interface';
 })
 export class SeriesFormComponent {
   protected serieForm: FormGroup;
-  private seriesService: SerieService = Inject(SerieService);
+  private seriesService = inject(SerieService);
 
   constructor() {
     this.serieForm = new FormGroup({
@@ -28,7 +28,9 @@ export class SeriesFormComponent {
 
   getDataForm() {
     let serie: ISerie = this.serieForm.value;
-    this.seriesService.addSerie(serie);
+    this.seriesService.nuevaSerie(serie);
+    this.serieForm.reset();
+    this.serieForm.get('id')?.setValue(-1);
   }
 
   checkControl(formControlName: string, validator: string): boolean | undefined {
