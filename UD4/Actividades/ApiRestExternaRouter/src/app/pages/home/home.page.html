@@ -1,0 +1,18 @@
+<section class="container-fluid p-3">
+  <h1 class="text-center">Usuarios</h1>
+
+  <div class="row g-3">
+    @for (user of listaUsuarios(); track user.id) {
+      <article class="col-12 col-sm-6 col-md-3 col-lg-3">
+        <app-user-card [miUser]="user"></app-user-card>
+      </article>
+    } @empty {
+      <div class="col-12 text-center text-muted mt-5">
+        <h4 class="text-muted mt-5 text-center">No hay usuarios</h4>
+        <button class="btn btn-secondary text-white container" (click)="refrescarWeb()">
+          Refrescar Contenido
+        </button>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,71 @@
+<div class="card h-100 shadow-sm text-center p-3">
+  @if (miUser != undefined) {
+    <div class="d-flex justify-content-center mt-2">
+      <img
+        [src]="miUser.image"
+        [alt]="miUser.username"
+        class="rounded-circle object-fit-cover border border-2 img-fluid"
+        style="width: 220px; height: 220px"
+      />
+    </div>
+
+    <div class="card-body pb-2">
+      <p class="card-text fw-semibold text-secondary mb-0">
+        {{ miUser.username }}
+      </p>
+    </div>
+
+    <div class="card-footer bg-transparent border-top pt-2 pb-1 px-1">
+      <div class="row g-1 text-center">
+        <div class="col-4">
+          <button
+            type="button"
+            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
+            (click)="eliminarUser(miUser)"
+          >
+            <i class="bi bi-search fs-1"></i>
+            <small class="mt-1" style="font-size: 0.72rem">Eliminar</small>
+          </button>
+        </div>
+
+        <div class="col-4">
+          <button
+            type="button"
+            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
+            (click)="actualizarUser(miUser)"
+          >
+            <i class="bi bi-arrow-repeat fs-1"></i>
+            <small class="mt-1" style="font-size: 0.72rem">Actualizar</small>
+          </button>
+        </div>
+
+        <div class="col-4">
+          <button
+            type="button"
+            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
+            (click)="volverListado()"
+          >
+            <i class="bi bi-trash fs-1"></i>
+            <small class="mt-1" style="font-size: 0.72rem">Volver</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="d-flex justify-content-center mt-2">
+      <div class="row">
+        <h2>No se ha encontrando el usuario</h2>
+      </div>
+      <div class="row mt-5">
+        <button
+          type="button"
+          class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
+          (click)="volverListado()"
+        >
+          <i class="bi bi-arrow-90deg-down fs-1"></i>
+          <small class="mt-1" style="font-size: 0.72rem">Volver</small>
+        </button>
+      </div>
+    </div>
+  }
+</div>

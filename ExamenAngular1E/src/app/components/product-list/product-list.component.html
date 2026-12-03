@@ -1,0 +1,11 @@
+<div class="row">
+    @for (prod of coleccionProductos; track prod.id) {
+        <article class="col-12 col-md-6 col-sm-3">
+            <app-product-card [miProducto]="prod"></app-product-card>
+        </article>
+    }
+    @empty {
+        <h2>No hay Productos</h2>
+        <button class="btn btn-info text-white fw-bolder" (click)="refrescar()">Refrescar Lista</button>
+    }
+</div>

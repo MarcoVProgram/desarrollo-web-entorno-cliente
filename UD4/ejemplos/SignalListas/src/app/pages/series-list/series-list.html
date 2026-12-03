@@ -1,0 +1,14 @@
+<div class="row text-center">
+  @for (serie of arrSerie(); track serie.id) {
+    <article class="col-12 col-md-6 col-sm-3">
+      <app-series-card [miSerie]="serie"></app-series-card>
+    </article>
+  } @empty {
+    <div class="container">
+      <div class="container">
+        <h2>No hay series</h2>
+        <button class="btn btn-warning text-white container my-2">Refrescar</button>
+      </div>
+    </div>
+  }
+</div>

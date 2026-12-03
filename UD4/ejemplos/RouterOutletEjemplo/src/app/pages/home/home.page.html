@@ -1,0 +1,24 @@
+<section>
+  <div class="hero">
+    <h1>Bienvenidos a nuestra empresa de Desarrollo Web y Automatización con IA</h1>
+  </div>
+  <div>
+    <p>Ofrecemos nuestros servicios fullstack.</p>
+    <a href="" class="btn btn-secondary">Nuestros servicios</a>
+    <a href="" class="btn btn-danger">Contacto</a>
+
+    <form #suscribeForm="ngForm" (submit)="getSubscribe(suscribeForm)">
+      <div class="d-flex mt-3 gap-2">
+        <input
+          type="email"
+          name="email"
+          class="form-control"
+          id="email"
+          placeholder="Introduce tu email para suscribirte"
+          ngModel
+        />
+        <input type="submit" value="suscribirte" class="btn btn-danger" />
+      </div>
+    </form>
+  </div>
+</section>
