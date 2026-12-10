@@ -1,6 +1,8 @@
-import { Service, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Iuser } from '../interfaces/iuser.interface';
 import { Ipageresp } from '../interfaces/ipageresp.interface';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Service()
 export class UserServService {
@@ -8,6 +10,10 @@ export class UserServService {
   readonly users = this.listUsers.asReadonly();
   private userPage: Ipageresp | undefined;
   private id: number;
+
+  // TODO migracion a httpClient
+  private httpClient = inject(HttpClient);
+  private baseUrl: string = "https://peticiones.online/api/users";
 
   constructor() {
     this.userPage = undefined;
@@ -30,6 +36,10 @@ export class UserServService {
           });
         }
       });
+  }
+
+  getAllSeries(): Observable<Iuser[]> {
+    return this.httpClient.get<Iuser[]>(this.baseUrl);
   }
 
   getUserById(id: number): Iuser | undefined {
