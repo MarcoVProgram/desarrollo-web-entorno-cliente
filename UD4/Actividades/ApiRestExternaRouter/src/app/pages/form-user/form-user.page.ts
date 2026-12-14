@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserServService } from '../../services/user-serv.service';
 import { Iuser } from '../../interfaces/iuser.interface';
 import { ActivatedRoute, Router } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -12,7 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class FormUserPage {
   protected userForm: FormGroup;
-  private service = inject(UserServService);
+  private servicio = inject(UserServService);
   protected isNew: boolean;
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
@@ -54,8 +55,11 @@ export class FormUserPage {
     this.activatedRoute.params.subscribe((params: any) => {
       let id: number = params.id;
       if (id != undefined) {
-        let user = this.service.getUserById(id);
-        if (user != undefined) {
+        let userPetition = rxResource({
+          stream: () => this.servicio.getUserById(id)
+        });
+        if (userPetition.hasValue()) {
+          let user = userPetition.value();
           this.isNew = false;
           this.userForm = new FormGroup({
             _id: new FormControl(user._id),
@@ -93,7 +97,7 @@ export class FormUserPage {
 
   getDataForm(): void {
     let user: Iuser = this.userForm.value;
-    this.service.anadirUser(user);
+    this.servicio.anadirUser(user);
     this.userForm.reset();
     this.router.navigate(['home']);
   }

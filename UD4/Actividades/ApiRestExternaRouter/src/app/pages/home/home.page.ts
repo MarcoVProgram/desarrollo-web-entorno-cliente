@@ -11,13 +11,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 })
 export class HomePage {
   private servicio = inject(UserServService);
-  listaUsuarios = this.servicio.users;
 
-  usuarios = rxResource({
-    stream: () => this.servicio.getAllSeries()
+  pagina = rxResource({
+    stream: () => this.servicio.getUsersPage()
   });
-
-  refrescarWeb() {
-    this.servicio.fetchContent();
-  }
+  
 }

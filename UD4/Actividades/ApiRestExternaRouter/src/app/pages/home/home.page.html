@@ -2,17 +2,24 @@
   <h1 class="text-center">Usuarios</h1>
 
   <div class="row g-3">
-    @for (user of listaUsuarios(); track user.id) {
-      <article class="col-12 col-sm-6 col-md-3 col-lg-3">
-        <app-user-card [miUser]="user"></app-user-card>
-      </article>
-    } @empty {
-      <div class="col-12 text-center text-muted mt-5">
-        <h4 class="text-muted mt-5 text-center">No hay usuarios</h4>
-        <button class="btn btn-secondary text-white container" (click)="refrescarWeb()">
-          Refrescar Contenido
-        </button>
-      </div>
+    @if (pagina.isLoading()) {
+      <h4 class="h4">Cargando...</h4>
+    }
+    @if (pagina.error()) {
+      <h4 class="h4">Error en el contenido</h4>
+      <p>No se han podido resolver los datos.</p>
+    }
+    @if (pagina.hasValue()) {
+      @for (user of pagina.value().results; track user.id) {
+        <article class="col-12 col-sm-6 col-md-3 col-lg-3">
+          <app-user-card [miUser]="user"></app-user-card>
+        </article>
+      } @empty {
+        <div class="col-12 text-center text-muted mt-5">
+          <h4 class="text-muted mt-5- text-center">No hay usuarios</h4>
+          <button class="btn btn-secondary text-white container">Refrescar Contenido</button>
+        </div>
+      }
     }
   </div>
 </section>
