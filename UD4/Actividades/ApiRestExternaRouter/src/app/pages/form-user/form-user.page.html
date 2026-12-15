@@ -1,5 +1,9 @@
 <section class="container">
-  <h1>Insertar Nuevo Usuario</h1>
+  @if (isNew()) {
+    <h1>Insertar Nuevo Usuario</h1>
+  } @else {
+    <h1>Actualizar Usuario</h1>
+  }
   <hr />
   <form [formGroup]="userForm" class="card p-3 shadow" (ngSubmit)="getDataForm()">
     <div>
@@ -109,7 +113,7 @@
         }
       </div>
     </div>
-    @if (isNew) {
+    @if (isNew()) {
       <input
         type="submit"
         value="Guardar"
@@ -120,9 +124,10 @@
       <input
         type="submit"
         value="Actualizar"
-        class="btn btn-warning text-white mt-5"
+        class="btn btn-primary text-white mt-5"
         [disabled]="!userForm.valid"
       />
     }
+    <button class="btn btn-secondary text-white mt-2" [routerLink]="['/home']">Volver</button>
   </form>
 </section>

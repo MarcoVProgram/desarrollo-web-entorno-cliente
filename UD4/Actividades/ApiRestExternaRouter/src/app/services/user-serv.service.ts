@@ -9,22 +9,23 @@ export class UserServService {
   private httpClient = inject(HttpClient);
   private baseUrl: string = "https://peticiones.online/api/users";
 
-  constructor() {
-  }
-
   getUsersPage(page?: number): Observable<Ipageresp> {
     return this.httpClient.get<Ipageresp>(this.baseUrl + "?page=" + page);
   }
 
-  getUserById(id: number): Observable<Iuser> {
+  getUserPorId(id: number): Observable<Iuser> {
     return this.httpClient.get<Iuser>(this.baseUrl + "/" + id);
   }
 
-  anadirUser(add: Iuser): boolean {
-    return false;
+  crearUser(add: Iuser): Observable<Iuser> {
+    return this.httpClient.post<Iuser>(this.baseUrl, add);
   }
 
-  borrarUser(borrar: Iuser): boolean {
-    return false;
+  actualizarUser(cambios: Iuser) {
+    return this.httpClient.put<Iuser>(this.baseUrl + "/" + cambios.id, cambios);
+  }
+
+  borrarUser(borrar: Iuser): Observable<Iuser> {
+    return this.httpClient.delete<Iuser>(this.baseUrl + "/" + borrar.id);
   }
 }
