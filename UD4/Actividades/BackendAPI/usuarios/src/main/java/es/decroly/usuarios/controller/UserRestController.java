@@ -1,6 +1,5 @@
 package es.decroly.usuarios.controller;
 
-import es.decroly.usuarios.config.PageConfig;
 import es.decroly.usuarios.dto.PageDto;
 import es.decroly.usuarios.dto.UserInputDto;
 import es.decroly.usuarios.dto.UserOutputDto;
@@ -12,7 +11,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.SortDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

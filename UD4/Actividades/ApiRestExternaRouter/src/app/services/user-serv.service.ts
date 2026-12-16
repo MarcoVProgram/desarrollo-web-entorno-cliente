@@ -7,10 +7,14 @@ import { Observable } from 'rxjs';
 @Service()
 export class UserServService {
   private httpClient = inject(HttpClient);
-  private baseUrl: string = "https://peticiones.online/api/users";
+  private baseUrl: string = "http://localhost:8080/api/users";
 
   getUsersPage(page?: number): Observable<Ipageresp> {
-    return this.httpClient.get<Ipageresp>(this.baseUrl + "?page=" + page);
+    let peticion = this.baseUrl;
+    if (page != undefined) {
+      peticion += "?page=" + (page-1);
+    }
+    return this.httpClient.get<Ipageresp>(peticion);
   }
 
   getUserPorId(id: number): Observable<Iuser> {
