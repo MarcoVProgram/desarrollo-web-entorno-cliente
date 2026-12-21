@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.SortDefault;
@@ -73,7 +74,7 @@ public class UserRestController {
     )
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
-    public UserOutputDto createUser(@RequestBody UserInputDto userInputDto) {
+    public UserOutputDto createUser(@Valid @RequestBody UserInputDto userInputDto) {
         return userService.postUser(userInputDto);
     }
 
@@ -102,7 +103,7 @@ public class UserRestController {
             )
     )
     @PutMapping("/{id}")
-    public UserOutputDto updateUser(@PathVariable Long id, @RequestBody UserInputDto userInputDto) {
+    public UserOutputDto updateUser(@PathVariable Long id, @Valid @RequestBody UserInputDto userInputDto) {
         return userService.putUser(id, userInputDto);
     }
 
