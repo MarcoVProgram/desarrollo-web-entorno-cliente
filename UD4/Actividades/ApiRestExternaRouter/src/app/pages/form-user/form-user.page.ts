@@ -4,6 +4,7 @@ import { UserServService } from '../../services/user-serv.service';
 import { Iuser } from '../../interfaces/iuser.interface';
 import { Router, RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { AlertService } from '../../services/alert.service';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -17,6 +18,7 @@ export class FormUserPage {
   // Inyecciones
   private servicio = inject(UserServService);
   private router = inject(Router);
+  private alertService = inject(AlertService);
 
   // Inputs
   protected id = input<number>();
@@ -29,7 +31,6 @@ export class FormUserPage {
 
   constructor() {
     this.userForm = new FormGroup({
-      _id: new FormControl(null),
       id: new FormControl(-1),
       first_name: new FormControl(null, [
         Validators.required,
@@ -70,18 +71,26 @@ export class FormUserPage {
 
   getDataForm(): void {
     let user: Iuser = this.userForm.value as Iuser;
-    if (this.isNew()) {
-      user.id = -1;
-      this.servicio.crearUser(user).subscribe({
-        // TODO notificaciones
-      });
-    } else {
-      this.servicio.actualizarUser(user).subscribe({
-        // TODO more notificaciones
-      });
-    }
-    this.userForm.reset();
-    this.router.navigate(['home']);
+    this.alertService.confirmarGuardado().then((confirmar) => {
+      if (!confirmar) {
+        return;
+      }
+
+      if (this.isNew()) {
+        user.id = -1;
+        this.servicio.crearUser(user).subscribe({
+          next: () => this.alertService.exito('Creado', 'El usuario se ha creado.'),
+          error: (err) => this.alertService.error('No se ha podido crear el usuario.', err),
+        });
+      } else {
+        this.servicio.actualizarUser(user).subscribe({
+          next: () => this.alertService.exito('Actualizado', 'El usuario se ha actualizado.'),
+          error: (err) => this.alertService.error('No se ha podido actualizar el usuario.', err),
+        });
+      }
+      this.userForm.reset();
+      this.router.navigate(['home']);
+    });
   }
 
   checkControl(formControlName: string, validator: string): boolean | undefined {

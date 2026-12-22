@@ -1,9 +1,42 @@
 <section class="container-fluid p-3">
+  <div class="d-flex align-items-center gap-2 mb-3 p-2">
+    <div class="form-floating flex-grow-1">
+      <input
+        #buscador
+        type="search"
+        class="form-control"
+        id="floatingInput"
+        placeholder="nombre de usuario u personal"
+        (keydown.enter)="search(buscador.value)"
+      />
+      <label for="floatingInput">Texto de Búsqueda</label>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-dark btn-lg align-self-stretch px-4"
+      (click)="search(buscador.value)"
+    >
+      <i class="bi bi-search me-2"></i>Buscar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline-dark btn-lg align-self-stretch px-4"
+      (click)="resetSearch()"
+    >
+      <i class="bi bi-x-lg me-2"></i>Limpiar
+    </button>
+  </div>
   <h1 class="text-center">Usuarios</h1>
 
   <div class="row g-3">
     @if (pagina.isLoading()) {
-      <h4 class="h4">Cargando...</h4>
+      <div class="col-12 text-center py-4">
+        <div class="spinner-border text-dark" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+      </div>
     }
     @if (pagina.error()) {
       <h4 class="h4">Error en el contenido</h4>
@@ -17,12 +50,58 @@
       } @empty {
         <div class="col-12 text-center text-muted mt-5">
           <h4 class="text-muted mt-5- text-center">No hay usuarios</h4>
-          <button class="btn btn-secondary text-white container">Refrescar Contenido</button>
+          <button class="btn btn-secondary text-white container" (click)="this.pagina.reload()">
+            Refrescar Contenido
+          </button>
         </div>
       }
-      <hr>
-      @if(pagina.value().total_pages > 1) {
-        <div class="col"><i class="bi-square">1</i></div>
+      <hr />
+      @if (pagina.value().total_pages > 1) {
+        <nav class="col-12 d-flex justify-content-center mt-3" aria-label="Paginación de usuarios">
+          <ul class="pagination pagination-lg flex-wrap justify-content-center mb-0">
+            <li class="page-item" [class.disabled]="pagina.value().page === 1">
+              <button
+                type="button"
+                class="page-link border-dark-subtle px-4"
+                [class.text-dark]="pagina.value().page !== 1"
+                [disabled]="pagina.value().page === 1"
+                (click)="movePage(pagina.value().page - 1)"
+              >
+                Previous
+              </button>
+            </li>
+
+            @for (i of [].constructor(pagina.value().total_pages); track $index) {
+              <li class="page-item">
+                <button
+                  type="button"
+                  class="page-link border-dark-subtle px-4"
+                  [class.text-bg-dark]="pagina.value().page === $index + 1"
+                  [class.text-dark]="pagina.value().page !== $index + 1"
+                  [attr.aria-current]="pagina.value().page === $index + 1 ? 'page' : null"
+                  (click)="movePage($index + 1)"
+                >
+                  {{ $index + 1 }}
+                </button>
+              </li>
+            }
+
+            <li
+              class="page-item"
+              [class.disabled]="pagina.value().page === pagina.value().total_pages"
+            >
+              <button
+                type="button"
+                class="page-link border-dark-subtle px-4"
+                [class.text-dark]="pagina.value().page !== pagina.value().total_pages"
+                [disabled]="pagina.value().page === pagina.value().total_pages"
+                (click)="movePage(pagina.value().page + 1)"
+              >
+                Next
+              </button>
+            </li>
+          </ul>
+        </nav>
       }
     }
   </div>

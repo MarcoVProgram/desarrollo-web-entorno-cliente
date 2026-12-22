@@ -1,71 +1,88 @@
-<div class="card h-100 shadow-sm text-center p-3">
-  @if (miUser != undefined) {
-    <div class="d-flex justify-content-center mt-2">
-      <img
-        [src]="miUser.image"
-        [alt]="miUser.username"
-        class="rounded-circle object-fit-cover border border-2 img-fluid"
-        style="width: 220px; height: 220px"
-      />
+<div class="container py-4">
+  @if (miUser.isLoading()) {
+    <div class="col-12 text-center py-4">
+      <div class="spinner-border text-dark" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
     </div>
-
-    <div class="card-body pb-2">
-      <p class="card-text fw-semibold text-secondary mb-0">
-        {{ miUser.username }}
-      </p>
-    </div>
-
-    <div class="card-footer bg-transparent border-top pt-2 pb-1 px-1">
-      <div class="row g-1 text-center">
-        <div class="col-4">
-          <button
-            type="button"
-            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
-            (click)="eliminarUser(miUser)"
-          >
-            <i class="bi bi-search fs-1"></i>
-            <small class="mt-1" style="font-size: 0.72rem">Eliminar</small>
-          </button>
+  } @else if (miUser.hasValue()) {
+    <div class="card border-0 rounded-4 p-4 p-lg-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-5 text-center">
+          <img
+            [src]="miUser.value().image"
+            [alt]="miUser.value().username"
+            class="rounded-circle object-fit-cover img-fluid border border-4"
+            style="width: 320px; aspect-ratio: 1"
+          />
         </div>
 
-        <div class="col-4">
-          <button
-            type="button"
-            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
-            (click)="actualizarUser(miUser)"
-          >
-            <i class="bi bi-arrow-repeat fs-1"></i>
-            <small class="mt-1" style="font-size: 0.72rem">Actualizar</small>
-          </button>
+        <div class="col-auto d-none d-lg-flex align-self-stretch p-0">
+          <div class="vr"></div>
         </div>
 
-        <div class="col-4">
-          <button
-            type="button"
-            class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
-            (click)="volverListado()"
-          >
-            <i class="bi bi-trash fs-1"></i>
-            <small class="mt-1" style="font-size: 0.72rem">Volver</small>
-          </button>
+        <div class="col-12 col-lg ps-lg-5">
+          <h2 class="fw-semibold mb-1">{{ miUser.value().first_name }}</h2>
+          <h3 class="fw-light text-secondary mb-4">{{ miUser.value().last_name }}</h3>
+
+          <ul class="list-unstyled fs-5 mb-4">
+            <li class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-person-badge fs-4 text-secondary"></i>
+              <span class="text-break">
+                <strong>Nombre de usuario:</strong> {{ miUser.value().username }}
+              </span>
+            </li>
+            <li class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-envelope fs-4 text-secondary"></i>
+              <span class="text-break">
+                <strong>Email: </strong>
+                <a class="link-dark" href="mailto:{{ miUser.value().email }}">{{
+                  miUser.value().email
+                }}</a>
+              </span>
+            </li>
+            <li class="d-flex align-items-center gap-3">
+              <i class="bi bi-lock fs-4 text-secondary"></i>
+              <span><strong>Contraseña:</strong> ••••••••</span>
+            </li>
+          </ul>
+
+          <div class="btn-group w-100" role="group" aria-label="Acciones del usuario">
+            <button
+              type="button"
+              class="btn btn-outline-danger py-3"
+              (click)="eliminarUser(miUser.value())"
+            >
+              <i class="bi bi-trash fs-4 d-block"></i>
+              Eliminar
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-dark py-3"
+              (click)="actualizarUser(miUser.value())"
+            >
+              <i class="bi bi-pencil-square fs-4 d-block"></i>
+              Actualizar
+            </button>
+            <button type="button" class="btn btn-outline-secondary py-3" (click)="volverListado()">
+              <i class="bi bi-arrow-left fs-4 d-block"></i>
+              Volver a la Lista
+            </button>
+          </div>
         </div>
       </div>
     </div>
   } @else {
-    <div class="d-flex justify-content-center mt-2">
-      <div class="row">
-        <h2>No se ha encontrando el usuario</h2>
-      </div>
-      <div class="row mt-5">
-        <button
-          type="button"
-          class="btn btn-link text-decoration-none text-secondary w-100 p-1 d-flex flex-column align-items-center justify-content-center"
-          (click)="volverListado()"
-        >
-          <i class="bi bi-arrow-90deg-down fs-1"></i>
-          <small class="mt-1" style="font-size: 0.72rem">Volver</small>
-        </button>
-      </div>
+    <div class="card border-0 rounded-4 text-center p-5">
+      <i class="bi bi-person-x display-1 text-secondary"></i>
+      <h2 class="h4 mt-3 mb-4">No se ha encontrado el usuario</h2>
+      <button
+        type="button"
+        class="btn btn-outline-dark align-self-center px-4"
+        (click)="volverListado()"
+      >
+        <i class="bi bi-arrow-left me-2"></i>Volver a la Lista
+      </button>
     </div>
   }
 </div>
